@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "qa-mcp-server": {
+      "command": "python",
+      "args": ["-m", "qa_mcp"],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

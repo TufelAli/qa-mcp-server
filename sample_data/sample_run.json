@@ -1,0 +1,24 @@
+{
+  "suites": [
+    {
+      "title": "Wire Payment Suite",
+      "specs": [
+        {
+          "title": "[REQ-01] USD wire initiation",
+          "tests": [{ "results": [{ "status": "passed", "duration": 900 }] }]
+        },
+        {
+          "title": "[REQ-02] Async settlement status banner",
+          "tests": [
+            {
+              "results": [
+                { "status": "timedOut", "duration": 5000 },
+                { "status": "passed", "duration": 1200 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
