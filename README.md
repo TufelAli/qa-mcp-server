@@ -4,11 +4,15 @@ A zero-dependency Python **Model Context Protocol (MCP)** stdio server exposing 
 
 ## Exposed MCP Tools
 
-| Tool | Description |
-|---|---|
-| `generate_pairwise_cases` | Generates minimal 2-wise combinatorial matrices for workflow parameters |
-| `audit_test_flakiness` | Parses Playwright JSON reports to separate retried flaky tests from hard failures |
-| `check_requirement_coverage` | Maps acceptance criteria IDs (`REQ-XX`) against `.feature` and test files |
+| Tool | Behavioral Annotations | Description |
+|---|---|---|
+| `generate_pairwise_cases` | `readOnly`, `idempotent`, non-destructive, closed-world | Generates minimal 2-wise combinatorial matrices for workflow parameters |
+| `audit_test_flakiness` | `readOnly`, `idempotent`, non-destructive, closed-world | Parses Playwright JSON reports to separate retried flaky tests from hard failures |
+| `check_requirement_coverage` | `readOnly`, `idempotent`, non-destructive, closed-world | Maps acceptance criteria IDs (`REQ-XX`) against `.feature` and test files |
+
+## Privacy & Security Model
+- Runs locally over **stdio** with zero outbound network requests (`openWorldHint: false`) and zero telemetry.
+- All exposed tools are **read-only** and **non-destructive** (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`), reading only explicit local report or test spec paths provided in tool arguments.
 
 ## Client Configuration (`examples/mcp_client_config.json`)
 

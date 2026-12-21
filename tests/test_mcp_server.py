@@ -16,11 +16,22 @@ class McpServerTests(unittest.TestCase):
         self.assertEqual(init_res["result"]["serverInfo"]["name"], "qa-mcp-server")
 
         list_res = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
-        names = {tool["name"] for tool in list_res["result"]["tools"]}
+        tools = list_res["result"]["tools"]
+        names = {tool["name"] for tool in tools}
         self.assertEqual(
             names,
             {"generate_pairwise_cases", "audit_test_flakiness", "check_requirement_coverage"},
         )
+        for tool in tools:
+            self.assertEqual(
+                tool.get("annotations"),
+                {
+                    "readOnlyHint": True,
+                    "destructiveHint": False,
+                    "idempotentHint": True,
+                    "openWorldHint": False,
+                },
+            )
 
     def test_call_pairwise_generator_tool(self) -> None:
         res = handle_jsonrpc_request(

@@ -10,6 +10,12 @@ TOOL_DEFINITIONS = [
     {
         "name": "generate_pairwise_cases",
         "description": "Generate minimal 2-wise combinatorial test cases for configurable financial workflows.",
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -24,6 +30,12 @@ TOOL_DEFINITIONS = [
     {
         "name": "audit_test_flakiness",
         "description": "Scan a Playwright-style JSON report and summarize retried flaky tests vs hard failures.",
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {"report_path": {"type": "string"}},
@@ -33,6 +45,12 @@ TOOL_DEFINITIONS = [
     {
         "name": "check_requirement_coverage",
         "description": "Verify requirement IDs (e.g., REQ-01) are covered by Gherkin feature or test spec files.",
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
